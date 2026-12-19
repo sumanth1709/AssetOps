@@ -1,0 +1,22 @@
+{
+  "name": "assetops",
+  "version": "1.0.0",
+  "description": "AssetOps IT asset and incident management system",
+  "private": true,
+  "scripts": {
+    "install:all": "npm ci && npm --prefix backend ci && npm --prefix frontend ci",
+    "dev": "concurrently -n backend,frontend -c blue,green \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "seed": "npm --prefix backend run seed",
+    "lint": "npm --prefix frontend run lint",
+    "reset": "npm --prefix backend run reset",
+    "test:integration": "npm --prefix backend run test:integration"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

@@ -1,0 +1,476 @@
+{
+  "info": {
+    "name": "AssetOps API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Register employee",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo Employee\",\n  \"email\": \"{{employeeEmail}}\",\n  \"password\": \"{{employeePassword}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Me",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/me"
+      }
+    },
+    {
+      "name": "Profile",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/auth/profile",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo Administrator\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Change password",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/auth/change-password",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"currentPassword\": \"{{adminPassword}}\",\n  \"newPassword\": \"{{newPassword}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "List users",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/users?limit=100"
+      }
+    },
+    {
+      "name": "Get user",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/users/{{employeeId}}"
+      }
+    },
+    {
+      "name": "Change user status",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/users/{{employeeId}}/status",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isActive\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Change role",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/users/{{technicianId}}/role",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"technician\"\n}"
+        }
+      }
+    },
+    {
+      "name": "List assets",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/assets?page=1&limit=10"
+      }
+    },
+    {
+      "name": "Create asset",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/assets",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo Laptop\",\n  \"assetTag\": \"DEMO-LAPTOP-1\",\n  \"category\": \"Laptop\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code < 300) pm.environment.set('assetId', pm.response.json().data.asset._id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get asset",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/assets/{{assetId}}"
+      }
+    },
+    {
+      "name": "Update asset",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/assets/{{assetId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"location\": \"IT Office\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Assign asset",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/assets/{{assetId}}/assign",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeId\": \"{{employeeId}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "List incidents",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/incidents"
+      }
+    },
+    {
+      "name": "Report incident",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/incidents",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Network issue\",\n  \"description\": \"Cannot connect\",\n  \"relatedAsset\": \"{{assetId}}\",\n  \"category\": \"Network\",\n  \"priority\": \"High\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code < 300) pm.environment.set('incidentId', pm.response.json().data.incident._id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get incident",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/incidents/{{incidentId}}"
+      }
+    },
+    {
+      "name": "Update incident",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/incidents/{{incidentId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"priority\": \"Medium\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Assign incident",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/incidents/{{incidentId}}/assign",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"assignedTo\": \"{{technicianId}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Start incident",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/incidents/{{incidentId}}/status",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"In Progress\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Resolve incident",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/incidents/{{incidentId}}/status",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Resolved\",\n  \"resolutionNotes\": \"Connection restored\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Add incident comment",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/incidents/{{incidentId}}/comments",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Confirmed fix\"\n}"
+        }
+      }
+    },
+    {
+      "name": "List maintenance",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/maintenance"
+      }
+    },
+    {
+      "name": "Schedule maintenance",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/maintenance",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Inspection\",\n  \"relatedAsset\": \"{{assetId}}\",\n  \"maintenanceType\": \"Preventive\",\n  \"scheduledDate\": \"{{scheduledDate}}\",\n  \"assignedEmployee\": \"{{technicianId}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code < 300) pm.environment.set('maintenanceId', pm.response.json().data.maintenance._id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get maintenance",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/maintenance/{{maintenanceId}}"
+      }
+    },
+    {
+      "name": "Edit maintenance",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/maintenance/{{maintenanceId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estimatedCost\": 100\n}"
+        }
+      }
+    },
+    {
+      "name": "Start maintenance",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/maintenance/{{maintenanceId}}/status",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"In Progress\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Complete maintenance",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/maintenance/{{maintenanceId}}/status",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Completed\",\n  \"completionNotes\": \"Checked hardware\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Dashboard stats",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/dashboard/stats"
+      }
+    },
+    {
+      "name": "Dashboard charts",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/dashboard/charts"
+      }
+    },
+    {
+      "name": "Dashboard activity",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/dashboard/recent-activity"
+      }
+    },
+    {
+      "name": "Activity logs",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/activity-logs"
+      }
+    },
+    {
+      "name": "Retire/delete asset",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/assets/{{assetId}}"
+      }
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/logout"
+      }
+    }
+  ]
+}
